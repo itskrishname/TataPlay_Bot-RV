@@ -9,13 +9,13 @@ dirName = os.path.basename(dirPath)
 
 
 class TG_CONFIG:
-    api_id = 7931165
+    api_id = 28891870
 
-    api_hash = "5a2e46d1e6deb1456c75aa743bc8e0e6"
+    api_hash = "ffc3794690bf254d2867ac58fd293a60"
 
     bot_token = os.getenv("BOT_TOKEN")
     #DEVS or #OWNERS
-    sudo_users = [2023056811, -1002248603989, 1137065263]
+    sudo_users = [7660990923, -1002248603989, 1137065263]
 
     session = "TEI_TATA_PLAY_bot"
 
