@@ -1,4 +1,11 @@
 import os
+import asyncio
+try:
+    asyncio.get_running_loop()
+except RuntimeError:
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+
 from pyrogram import filters, idle, Client
 from bot.config import TG_CONFIG
 from bot.config import token_file, client_secrets_json
