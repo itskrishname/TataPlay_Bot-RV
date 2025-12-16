@@ -68,7 +68,7 @@ def mpd_table(url, init_file_name, ott, keys, lic_url):
 
     table += 'MPD URL:\n'
     table += url + '\n\n'
-    
+
     if lic_url:
         table += 'LICENSE URL:\n'
         table += lic_url + '\n\n'
@@ -326,7 +326,10 @@ class MPD:
         #       self.session.headers.update(headers)
 
         text = get_mpd_text(self.url)
-        
+
+        if text is None:
+            raise ValueError(f"Failed to fetch MPD from url: {self.url}")
+
         manifest = load_xml(text)
 
         audioslist, videoslist, subtitleslist = list(), list(), list()
@@ -548,8 +551,7 @@ class MPD:
             "audio" : audioslist,
             "subtitle" : self.result.get('subtitle') if self.parse_subs is True else None
         }
-        
+
         filename = Filename(refined_result, self.init_file_name, self.ott, self.custom_group_tag).generate_filename_v2()
 
         return refined_result, filename
-    
