@@ -47,7 +47,9 @@ def extract_pssh_ytdlp(url):
         return extract_pssh(base64.b64decode(result.stdout.split("\n")[3]))
 
     except subprocess.CalledProcessError as e:
-        print(e)
+        print(f"Error fetching MPD: {e}")
+        if e.stderr:
+            print(f"Stderr: {e.stderr}")
         return None
 
 def get_mpd_text(url):
@@ -78,7 +80,9 @@ def get_mpd_text(url):
         return base64.b64decode(result.stdout.split("\n")[3]).decode("utf-8")
 
     except subprocess.CalledProcessError as e:
-        print(e)
+        print(f"Error fetching MPD: {e}")
+        if e.stderr:
+            print(f"Stderr: {e.stderr}")
         return None
     
 
